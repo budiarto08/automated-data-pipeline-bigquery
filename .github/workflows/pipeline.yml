@@ -1,0 +1,25 @@
+name: Data Pipeline
+
+on:
+  push:
+    paths:
+      - "data/raw/**"
+  workflow_dispatch:
+
+jobs:
+  clean-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run cleaning script
+        run: python src/clean_data.py
