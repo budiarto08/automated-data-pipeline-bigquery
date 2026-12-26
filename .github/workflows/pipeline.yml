@@ -22,4 +22,6 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run cleaning script
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
         run: python src/clean_data.py
